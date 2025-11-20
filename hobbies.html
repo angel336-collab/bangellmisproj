@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bailey's Portfolio - Hobbies</title>
+    <style>
+        :root {
+            --primary-color: #E6E6FA;
+            --secondary-color: #07050a;
+            --text-color: #040305;
+            --animation-duration: 0.8s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: white;
+            color: black;
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            color: black;
+        }
+
+        .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 200px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 12px 20px;
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            color: black;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        .nav-link:hover {
+            background-color: #e8e8e8;
+            transform: translateX(5px);
+        }
+
+        .content-container {
+            display: flex;
+            align-items: start;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .image-stack {
+            width: 800px;
+            height: 600px;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        .hobby-card:nth-child(1) { animation-delay: 0.1s; }
+        .hobby-card:nth-child(2) { animation-delay: 0.2s; }
+        .hobby-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .hobby-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .hobby-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .hobby-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+            text-align: center;
+        }
+
+        .hobby-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .hobby-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #FFB6C1, #FF69B4);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            overflow: hidden;
+        }
+
+        .image-stack img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .image-stack img.active {
+            opacity: 1;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 My Hobbies</h1>
+            <p style="font-size: 1.1em; max-width: 800px; margin: 0 auto; line-height: 1.6;">
+                The hobbies that I have now I've had for along time. I've been hunting, fishing, and working with animals since I was a little girl. It has always been a big part of my growing up. Lifting weights and sports are something that has run in my family for along time. Everyone in my family does it. My family Is the biggest part of my life. I do pretty much everything with them.
+            </p>
+        </div>
+
+        <div class="content-container">
+            <nav class="navigation">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="hobbies.html" class="nav-link">Hobbies</a>
+                <a href="discover.html" class="nav-link">Discover</a>
+                <a href="resume.html" class="nav-link">Resume</a>
+                <a href="career.html" class="nav-link">Career</a>
+                <a href="game.html" class="nav-link">Game</a>
+            </nav>
+
+            <div class="image-stack">
+                <img src="hunting.jpg" alt="Hunting" class="active">
+                <img src="fishing.jpeg" alt="Fishing">
+                <img src="lifting.jpg" alt="Lifting Weights">
+                <img src="shotput.jpg" alt="Sports">
+                <img src="animal.jpeg" alt="Animals">
+                <img src="family.jpg" alt="Family">
+                <img src="mebow.jpg" alt="Hunting with Bow">
+                <img src="meriver.jpg" alt="By the River">
+                <img src="me.jpg" alt="Personal Photo">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageStack = document.querySelector('.image-stack');
+            const images = imageStack.querySelectorAll('img');
+            
+            imageStack.addEventListener('click', function() {
+                const currentActive = imageStack.querySelector('img.active');
+                let nextImage;
+                
+                // Find the next image to show
+                for(let i = 0; i < images.length; i++) {
+                    if(images[i] === currentActive) {
+                        // If we're at the last image, go back to the first
+                        nextImage = images[i + 1] || images[0];
+                        break;
+                    }
+                }
+
+                // Hide current image and show next
+                currentActive.classList.remove('active');
+                nextImage.classList.add('active');
+            });
+        });
+    </script>
+
+                    // Find the next image to show
+                    for(let i = 0; i < images.length; i++) {
+                        if(images[i] === currentActive) {
+                            // If we're at the last image, go back to the first
+                            nextImage = images[i + 1] || images[0];
+                            break;
+                        }
+                    }
+
+                    // Hide current image and show next
+                    currentActive.classList.remove('active');
+                    nextImage.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

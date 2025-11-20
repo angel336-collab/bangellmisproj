@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bailey's Portfolio - Career</title>
+    <style>
+        :root {
+            --primary-color: #E6E6FA;
+            --secondary-color: #9370DB;
+            --text-color: #483D8B;
+            --animation-duration: 0.8s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: white;
+            color: black;
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            color: black;
+        }
+
+        .content-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            margin-top: 2rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 200px;
+            flex-shrink: 0;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 12px 20px;
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            color: black;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        .nav-link:hover {
+            background-color: #e8e8e8;
+            transform: translateX(5px);
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .career-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #ddd;
+            flex: 1;
+        }
+
+        .career-card:nth-child(1) { animation-delay: 0.1s; }
+        .career-card:nth-child(2) { animation-delay: 0.2s; }
+        .career-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .career-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .career-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .career-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+            text-align: center;
+        }
+
+        .career-content {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .goal-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+        .goal-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(147, 112, 219, 0.2);
+        }
+
+        .goal-list li:before {
+            content: "🎯 ";
+            margin-right: 0.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--secondary-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 2rem 0;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 2rem;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 2rem;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border: 10px solid transparent;
+            top: 20px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -20px;
+            border-left-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -20px;
+            border-right-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content-wrapper {
+                flex-direction: column;
+            }
+
+            .career-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 3rem !important;
+                padding-right: 0 !important;
+                text-align: left !important;
+            }
+
+            .timeline-dot {
+                left: 10px !important;
+                right: auto !important;
+            }
+
+            .timeline-item .timeline-content::before {
+                left: -20px !important;
+                right: auto !important;
+                border-left-color: transparent !important;
+                border-right-color: rgba(255, 255, 255, 0.9) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💼 Career Interests</h1>
+            <p>My professional journey and aspirations</p>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="navigation">
+                <a href="index.html" class="nav-link">🏠 Home</a>
+                <a href="hobbies.html" class="nav-link">🎨 Hobbies</a>
+                <a href="discover.html" class="nav-link">🔍 Discover</a>
+                <a href="resume.html" class="nav-link">📄 Resume</a>
+                <a href="career.html" class="nav-link">💼 Career</a>
+                <a href="game.html" class="nav-link">🎮 Game</a>
+            </div>
+
+            <div class="career-card">
+            <div class="career-icon">🏢</div>
+            <div class="career-title">Target Companies for Internships</div>
+            <div class="career-content">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    
+                    <div style="background: rgba(147, 112, 219, 0.1); padding: 1.5rem; border-radius: 15px; border: 2px solid rgba(147, 112, 219, 0.3);">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 1rem; text-align: center;">Northwestern Mutual</h4>
+                        <p><strong>About the Company:</strong> Northwestern Mutual is a Fortune 100 financial services company specializing in life insurance, disability income insurance, long-term care insurance, annuities, and investment products. Founded in 1857, they help millions of Americans achieve financial security through comprehensive financial planning.</p>
+                        <p><strong>Why Great for College Interns:</strong></p>
+                        <ul style="margin-left: 1rem;">
+                            <li>Extensive training programs that teach real-world financial planning skills</li>
+                            <li>Opportunity to work with experienced financial advisors and learn client relationship management</li>
+                            <li>Hands-on experience in sales, marketing, and business development</li>
+                            <li>Competitive compensation and potential for full-time job offers</li>
+                            <li>Build valuable networking connections in the financial services industry</li>
+                            <li>Learn about financial products and investment strategies</li>
+                        </ul>
+                        <p style="margin-top: 1.5rem;"><strong>Contact Information:</strong></p>
+                        <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                            <li>Website: <a href="https://www.northwesternmutual.com" target="_blank" style="color: var(--secondary-color); text-decoration: underline;">www.northwesternmutual.com</a></li>
+                            <li>Career Page: <a href="https://careers.northwesternmutual.com" target="_blank" style="color: var(--secondary-color); text-decoration: underline;">careers.northwesternmutual.com</a></li>
+                            <li>Phone: 1-866-950-4644</li>
+                            <li>Email: careers@northwesternmutual.com</li>
+                            <li>Address: 720 E. Wisconsin Ave., Milwaukee, WI 53202</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: rgba(147, 112, 219, 0.1); padding: 1.5rem; border-radius: 15px; border: 2px solid rgba(147, 112, 219, 0.3);">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 1rem; text-align: center;">Buckle</h4>
+                        <p><strong>About the Company:</strong> Buckle is a leading specialty retailer of casual apparel, footwear, and accessories for young men and women. Founded in 1948, they operate over 450 stores across the United States and focus on providing trendy, high-quality fashion at competitive prices. They're known for their customer service and trendy merchandise selection.</p>
+                        <p><strong>Why Great for College Interns:</strong></p>
+                        <ul style="margin-left: 1rem;">
+                            <li>Gain retail management experience in a fast-paced environment</li>
+                            <li>Learn customer service, sales techniques, and visual merchandising</li>
+                            <li>Understand inventory management and supply chain operations</li>
+                            <li>Opportunity to work with fashion trends and merchandise selection</li>
+                            <li>Flexible scheduling that works around college classes</li>
+                            <li>Potential for advancement to management positions</li>
+                            <li>Employee discounts and fashion industry connections</li>
+                        </ul>
+                        <p style="margin-top: 1.5rem;"><strong>Contact Information:</strong></p>
+                        <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                            <li>Website: <a href="https://www.buckle.com" target="_blank" style="color: var(--secondary-color); text-decoration: underline;">www.buckle.com</a></li>
+                            <li>Career Page: <a href="https://careers.buckle.com" target="_blank" style="color: var(--secondary-color); text-decoration: underline;">careers.buckle.com</a></li>
+                            <li>Phone: 1-308-236-8491</li>
+                            <li>Email: careers@buckle.com</li>
+                            <li>Address: 2407 West 24th Street, Kearney, NE 68845</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+    </div>
+</body>
+</html>

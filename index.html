@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <style>
+        body {
+            background-color: white;
+            color: black;
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+        .content-container {
+            display: flex;
+            align-items: start;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .bio-text {
+            flex: 1;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+        .featured-image {
+            width: 400px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .nav-tabs {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .nav-tab {
+            display: block;
+            padding: 12px 20px;
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            color: black;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 1.1em;
+        }
+        .nav-tab:hover {
+            background-color: #e8e8e8;
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to My Website</h1>
+    <div class="content-container">
+        <div class="bio-text">
+            <p>Hello, I'm Bailey Angell. I'm a current student at the University of Minnesota Duluth studying in Business Finance. I also compete on the Universities Track and Field team throwing shotput, discus, hammer, and weight.</p>
+            
+            <p>My future plans are to get some sort of office job right after college just to get on my feet then eventually buy some houses and remodel them, get my realestate license and resell the houses or rent them out. I love to be hands on with my work and have always wanted to do that for a living.</p>
+            
+            <p>I really enjoy being outside, hunting, fishing, and being with family.</p>
+            
+            <nav class="nav-tabs">
+                <a href="hobbies.html" class="nav-tab">Hobbies</a>
+                <a href="resume.html" class="nav-tab">Resume</a>
+                <a href="career.html" class="nav-tab">Career</a>
+                <a href="discover.html" class="nav-tab">Discover</a>
+                <a href="game.html" class="nav-tab">Game</a>
+            </nav>
+        </div>
+        <img src="meriver.jpg" alt="Portrait by the river" class="featured-image">
+    </div>
+</body>
+</html>
